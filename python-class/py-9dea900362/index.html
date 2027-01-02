@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>방형준 학생의 파이썬 학습 기록 · 랑이쌤컴퓨터</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1e2a38;--sub:#667085;--line:#e6e3da;--pri:#2f6fb0;--soft:#e8f1fb;--ok:#1f9d6b;--okbg:#e6f6ef;--y:#f2c94c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;font-size:15px}
+.mast{background:#1e2a38;color:#fff}.mast .in{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;gap:10px;align-items:center;font-weight:700}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#3776ab 50%,var(--y) 50%)}
+.hero{max-width:920px;margin:0 auto;padding:30px 18px 8px}
+.eyebrow{color:var(--pri);font-weight:700;font-size:13px;letter-spacing:.5px}
+h1{font-size:27px;margin:4px 0 8px;line-height:1.3}h2{font-size:20px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--sub);font-size:13px}
+.stat.dark{background:#1e2a38;color:#fff;border-color:#1e2a38}.stat.dark span{color:#c8d2de}
+main{max-width:920px;margin:0 auto;padding:8px 18px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.gist{color:var(--sub);margin:0 0 14px;font-size:14px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lesson{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lesson.done{border-color:#a7dcc4;background:var(--okbg)}
+.lesson .no{font-size:12px;font-weight:700;color:var(--pri)}.lesson.done .no{color:var(--ok)}
+.lesson b{display:block}.lesson small{color:var(--sub)}
+.typing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.tbox{border:1px solid var(--line);border-radius:12px;padding:14px}
+.tbox b{font-size:26px}.meter{height:9px;background:#eceae3;border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--pri)}
+.chart{width:100%;height:auto}.chart .grid{stroke:#eceae3}.chart .ax{fill:#8a8f98;font-size:11px}
+.chart .goal{stroke:#b5651d;stroke-dasharray:5 4}.chart .goaltx{fill:#b5651d}
+.chart .ln{fill:none;stroke-width:2.5}.chart .ln.en,.chart .dot.en{stroke:#2f6fb0}.chart .dot.en{fill:#2f6fb0}
+.chart .ln.ko{stroke:#1f9d6b}.chart .dot.ko{fill:#1f9d6b;stroke:#1f9d6b}
+.legend{font-size:13px;color:var(--sub)}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+.work{border-top:1px solid var(--line);padding:16px 0}.work:first-of-type{border-top:none;padding-top:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.media{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.media img{max-width:100%;max-height:340px;border-radius:10px;border:1px solid var(--line)}
+.media video{max-width:100%;max-height:360px;border-radius:10px;background:#000}
+pre{background:#f3f4f6;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;
+font-family:Consolas,'D2Coding','Courier New',monospace;margin:8px 0;max-height:420px}
+.fname{font-size:13px;color:var(--sub)}
+.quote{background:#faf9f5;border-left:4px solid var(--y);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:14px}
+.teacher{background:var(--soft);border-left:4px solid var(--pri);padding:8px 12px;border-radius:6px;margin:8px 0;font-size:14px}
+.note{font-size:13px;color:var(--sub);background:#faf9f5;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:12px}
+.talk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.talk:first-of-type{border-top:none;padding-top:2px}
+.talk-d{font-size:13px;font-weight:700;color:var(--pri);padding-top:2px}
+.talk-t{background:var(--soft);border-left:4px solid var(--pri);border-radius:6px;padding:10px 14px;white-space:pre-line}
+@media(max-width:560px){.talk{grid-template-columns:1fr;gap:4px}}
+.pick{background:#fff6e0;border:1px solid #f2d3ae;border-left:5px solid #b5651d;border-radius:10px;padding:12px 16px;margin:10px 0 12px;font-size:15px;font-weight:600;color:#5a3a12}
+.pick b{color:#b5651d}
+@media(prefers-color-scheme:dark){.pick{background:#2a2216;border-color:#5a4525;color:#f0dcc0}.pick b{color:#f2b36b}}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:24px}
+@media(prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1c222b;--ink:#e6e9ee;--sub:#9aa4b2;--line:#2c3440;--soft:#1f3047;--okbg:#173327}
+pre,.quote,.note{background:#161b22}.chart .grid{stroke:#2c3440}}
+</style>
+</head>
+<body>
+<div class="mast"><div class="in"><span class="logo"></span>랑이쌤컴퓨터</div></div>
+<div class="hero">
+  <div class="eyebrow">파이썬 기초 문법 방학특강</div>
+  <h1>방형준 학생의 파이썬 학습 기록</h1>
+  <p class="lead">파이썬 기초 문법을 회차별로 배우고, 확인 문제로 이해도를 점검한 뒤 직접 코드를 짜서 미션을 해결했어요.</p>
+  <div class="stats">
+    <div class="stat dark"><b>1 / 7</b><span>미션을 패스한 회차</span></div>
+    <div class="stat"><b>1</b><span>소개하는 작품</span></div>
+    <div class="stat"><b>67타</b><span>영문 최고 타수</span></div>
+    <div class="stat"><b>1 / 8</b><span>타자 통과 단계</span></div>
+  </div>
+</div>
+<main>
+  <section>
+    <h2>배운 내용</h2>
+    <p class="gist">회차마다 문법 이론 → 확인 문제 → 미션 순서로 배웠어요. 초록색은 미션을 패스한 회차예요.</p>
+    <div class="lessons">
+      
+      <div class="lesson done">
+        <div class="no">1회차 · 패스</div>
+        <b>출력하기 — print()</b>
+        <small>글자 출력하기 · 숫자와 계산 출력하기 · 여러 개를 한 번에 — 쉼표와 sep · 줄 바꾸기 — \n과 end · 주석 — #</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">2회차 </div>
+        <b>변수와 자료형</b>
+        <small>변수 만들기 · 값 바꾸기 · 변수 이름 규칙 · 자료형 — int, float, str, bool · 문자열 더하기·곱하기</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">3회차 </div>
+        <b>연산자</b>
+        <small>사칙연산 + - * / · 몫 //, 나머지 %, 거듭제곱 ** · 계산 순서 · 비교 연산자 · 복합 대입 += -= *=</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">4회차 </div>
+        <b>입력받기 — input()</b>
+        <small>input()으로 입력받기 · input()은 항상 문자열 · 숫자로 바꾸기 — int(), float() · f-string으로 보기 좋게 출력</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">5회차 </div>
+        <b>조건문 — if</b>
+        <small>if — 조건이 참일 때만 · else — 아닐 때 · elif — 여러 갈래 · and · or · not</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">6회차 </div>
+        <b>반복문 — for</b>
+        <small>for와 range() · range(시작, 끝, 간격) · 반복하며 합계 구하기 · 문자열도 한 글자씩 · 반복 안의 조건</small>
+      </div>
+      
+      <div class="lesson ">
+        <div class="no">7회차 </div>
+        <b>while과 종합 미션</b>
+        <small>while — 조건이 참인 동안 · 끝나지 않는 반복 주의 · break로 멈추기 · random — 무작위 수</small>
+      </div>
+      
+    </div>
+  </section>
+
+  
+  <section>
+    <h2>원장님 말씀</h2>
+    <p class="gist">수업을 지켜보며 원장님이 남긴 이야기예요. 최근 글이 위에 있어요.</p>
+    
+    <div class="talk">
+      <div class="talk-d">2027-01-02</div>
+      <div class="talk-t">영문 타자 연습을 꾸준히 이어가는 것을 추천합니다. 현재 영문 타자 속도가 다소 느린 편이라 코드 작성에 시간이 걸리는 부분이 있습니다. 이를 보완하기 위해 단축키를 활용하여 보다 효율적으로 코드를 작성하는 방법도 별도로 지도하였습니다. 파이썬 문법에 대한 호기심이 많고, 새로운 문법을 접할 때마다 신기해하며 적극적으로 질문하는 모습이 인상적이었습니다. 이러한 호기심과 탐구하는 자세를 잘 이어간다면 앞으로 프로그래밍 실력도 더욱 발전할 것으로 기대됩니다.</div>
+    </div>
+    
+  </section>
+  
+
+  <section>
+    <h2>타자 실력</h2>
+    <p class="gist">코딩의 기본인 영문 타자를 매 수업 10분씩 연습했어요. 파이썬 키워드·기호부터 코드 한 줄까지 8단계로 구성했고, 단계마다 정해진 타수와 정확도 95% 이상이면 통과예요.</p>
+    <div class="typing">
+      
+      <div class="tbox">
+        <div class="fname">영문 (파이썬 용어·코드)</div>
+        <b>67타</b> <span class="fname">최고 기록</span>
+        <div class="meter"><i style="width:12.5%"></i></div>
+        <div class="fname">8단계 중 1단계 통과 · 도전 6회</div>
+      </div>
+      
+    </div>
+    
+  </section>
+
+  <section>
+    <h2>직접 만든 작품</h2>
+    <div class="pick">⭐ 포트폴리오에는 수업 중 제작한 모든 결과물이 아닌, 미션 수행 결과물을 중심으로 <b>완성도와 학습 성과를 종합적으로 검토하여 선정된 작품만</b> 소개합니다.</div>
+    <p class="gist">수업 미션으로 직접 작성한 파이썬 코드와 실행 화면이에요.</p>
+    
+    <div class="work">
+      <div><span class="tag">1회차</span><b>실습 1. 첫인사</b></div>
+      <div class="media">
+        
+          <img src="files/s11_7de1bd.png" alt="1회차_p1.png" loading="lazy">
+          
+        
+      </div>
+      
+      
+      <div class="teacher">💬 랑이쌤: 실행 결과와 함께 캡처</div>
+    </div>
+    
+  </section>
+
+</main>
+<footer>랑이쌤컴퓨터 · 이 페이지는 주소를 받은 분만 볼 수 있도록 공유됩니다.</footer>
+</body>
+</html>
